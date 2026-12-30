@@ -2661,7 +2661,7 @@ function __wbg_get_imports() {
     };
     return {
         __proto__: null,
-        "./penracer_bg2.js": import0,
+        "./penracer_bg.js": import0,
     };
 }
 
