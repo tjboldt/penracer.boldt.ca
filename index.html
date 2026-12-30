@@ -915,7 +915,7 @@
 <p id="message" role="status"></p>
 </div>
 <script type="module">
-  import init, { play, held } from "./penracer.js";
+  import init, { play, held, wake } from "./penracer.js";
   const cover = document.getElementById("cover");
   const message = document.getElementById("message");
   // Keys that would scroll the page, go back or open a search.
@@ -930,6 +930,8 @@
   cover.addEventListener("click", () => start());
 
   const phone = matchMedia("(hover: none) and (pointer: coarse)").matches;
+  // Lets an iPhone in silent mode play the sound, as it does for videos. Only Safari has this.
+  if (navigator.audioSession) navigator.audioSession.type = "playback";
   // Someone may be quicker than the download.
   const loaded = init();
   let started = false;
@@ -941,6 +943,9 @@
     try {
       await loaded;
       play(phone);
+      // It may be too long since the tap for a phone to allow sound, and a phone call stops it.
+      // Only these events count as a tap there, and only while they are being handled.
+      for (const type of ["touchend", "click", "keydown"]) addEventListener(type, () => wake(), { capture: true, passive: true });
     } catch (e) {
       fail(e);
     }
