@@ -15,6 +15,7 @@
   #phone { display: none; }
   @media (hover: none) and (pointer: coarse) { #phone { display: inline; } #pads { display: none; } }
   .busy #start, #cover:not(.busy) #wait, #cover:has(#message:not(:empty)) :is(#start, #wait) { display: none; }
+  #build { position: absolute; right: .6rem; bottom: .4rem; margin: 0; padding: .1rem .4rem; border-radius: .3rem; font: 12px system-ui, sans-serif; color: #fffc; background: #3b2416; }
   #message { position: absolute; inset: auto 0 0; margin: 0; padding: 1rem; font: 16px/1.4 system-ui, sans-serif; color: #fff; background: #a01018; }
   #message:empty { display: none; }
 </style>
@@ -912,10 +913,11 @@
 <path fill="#76767a" d="M223.44 143.94L224.24 144.56L225.01 145.22L225.86 146.06L225.76 146.17L224.87 145.37L224.11 144.71L223.36 144.04Z"/>
 </g>
 </svg>
+<p id="build">fbcff25</p>
 <p id="message" role="status"></p>
 </div>
 <script type="module">
-  import init, { play, held, wake } from "./penracer.js";
+  import init, { play, held, wake } from "./penracer.js?fbcff25";
   const cover = document.getElementById("cover");
   const message = document.getElementById("message");
   // Keys that would scroll the page, go back or open a search.
@@ -932,8 +934,9 @@
   const phone = matchMedia("(hover: none) and (pointer: coarse)").matches;
   // Lets an iPhone in silent mode play the sound, as it does for videos. Only Safari has this.
   if (navigator.audioSession) navigator.audioSession.type = "playback";
+  else if (phone) document.getElementById("build").textContent += ", no sound in silent mode";
   // Someone may be quicker than the download.
-  const loaded = init();
+  const loaded = init({ module_or_path: new URL("./penracer_bg.wasm?fbcff25", import.meta.url) });
   let started = false;
   async function start() {
     if (started) return;
